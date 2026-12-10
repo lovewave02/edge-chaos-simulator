@@ -39,6 +39,9 @@ function percentile95(values: number[]): number {
 }
 
 export function runSimulation(input: SimulationInput): SimulationSummary {
+  if (!Number.isSafeInteger(input.requestCount) || input.requestCount < 1) {
+    throw new RangeError('requestCount must be a positive integer');
+  }
   const base = defaultRegions();
   const regions = applyScenario(base, input.scenario);
 
